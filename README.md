@@ -10485,3 +10485,36 @@ class Duration {
 
 One last word; the Duration class, as many other classes from the JDK, will become a value class when Valhalla is there. Valhalla, when? You think, well, sooner than you expect.
 </details>
+
+## 404. How can you get the bytes of a String?
+<details>
+  <summary>Short Answer</summary>
+There is a method for that.
+</details>
+<details>
+  <summary>Less Short Answer</summary>
+
+The method is `getBytes()`, but it may not do exactly what you think. As you know, a String wraps an array of bytes called value. It used to be an array of chars, but it's now an array of bytes. It also has a coder field, which can take the LATIN1 value or the UTF16 value. So when you call `getBytes()` the array of bytes is encoded using the coder of the string. What you get is an encoded String using the default Charset. So maybe it's a good idea to use an explicit Charset if you want a predictable outcome for this method. So instead of using `getBytes()`, you can also use `Charset.newEncoder().encode()` method.
+
+```java
+class String {
+    final byte[] value;
+    final byte coder;
+
+    byte[] getBytes() {
+        return encode(Charset.defaultCharset(), coder(), value);
+    }
+}
+```
+
+```java
+var string = "Hello Duke!";
+byte[] bytes = 
+    // or the Charset you need
+    Charset.defaultCharset()
+            .newEncoder()
+            .encode(CharBuffer.wrap(string));
+```
+
+One last word; Remember that if you have not set the default Charset in your application, the JVM reads it from your operating system. So if you write your application in a country and deploy it in a cloud environment in another country, you may get a different Charset when you write and test your application and when you run it in your deployment environment, something you need to be aware of.
+</details>
