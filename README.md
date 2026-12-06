@@ -10531,3 +10531,26 @@ Most of the time, a class is written in its own text file that has the same name
 
 One last word; Note that the static nested class can be loaded in your application independently of its enclosing class. If this enclosing class is not referenced by the nested class, something you need to be aware of.
 </details>
+
+## 406. What is a raw type?
+<details>
+  <summary>Short Answer</summary>
+A source of endless discussions on reification.
+</details>
+<details>
+  <summary>Less Short Answer</summary>
+
+It has to do with generics and the way they were implemented in 2005. The goal back then was to add generic types into the Java language while preserving the backward compatibility of the existing code without having people to recompile their applications. To preserve the backward compatibility with all the existing pre-Java 5 code written without generics. The decision was made to define the raw type of a parameterized type as the type without any value for the parameter. Thus, the raw type of `List<String>` is simply List.
+
+```java
+var string = new ArrayList<String>();
+var objects = new ArrayList(); // this is the raw type avoid using it!
+
+void addToList(List objects, Object o) {
+    // you can add any object to the raw type
+    objects.add(o);
+}
+```
+
+One last word; Apart from legacy applications, raw types should not be used because it prevents the compiler from checking if you pass the right type to a method or add the right object to a List. Remember that because of type erasure, this check cannot be done at run time.
+</details>
