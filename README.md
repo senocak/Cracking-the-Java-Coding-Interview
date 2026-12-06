@@ -10826,3 +10826,35 @@ enum RetentionPolicy {
 
 One last word; Be careful because the default value is CLASS. Meaning that if you forget to add a retention policy, when you create your annotation, you will not be able to read it at runtime in your application.
 </details>
+
+## 414. What is NaN?
+<details>
+  <summary>Short Answer</summary>
+Not a Number.
+</details>
+<details>
+  <summary>Less Short Answer</summary>
+
+Yes, NaN stands for Not a Number. And it has to do with floating point arithmetic. Floating point arithmetic is not specified by the Java language, but by the IEEE 754 standard, which has many evolutions. It specifies how floating point numbers, like float and double, are encoded and how you can apply arithmetics and trigonometric operations on them. It also defines elements that are not really numbers, like POSITIVE_INFINITY and NEGATIVE_INFINITY, that are the result of the division by zero of any non-null number, or MIN_VALUE, which is the smallest positive floating point number. And it is also the result of any number divided by INFINITY. And then there is the pathological case of zero divided by zero, which is undefined. In this standard, the choice has been made to say that the result of zero divided by zero is not a number, thus NaN.
+
+```java
+class Float {
+    public static final Float NaN;
+}
+class Double {
+    public static final Double NaN;
+}
+
+var f1 = 0f;
+var f2 = 0f;
+var f3 = f1 / f2;
+IO.println("f3: " + f3);
+// > NaN
+IO.println("f3 == NaN? " + (f3 == NaN));
+// > false
+IO.println("f3 == NaN? " + Float.isNaN(f3));
+// > true
+```
+
+One last word; There is a NaN for both types, float and double. And there is one tricky rule you need to keep in mind. NaN cannot be equal to anything, including itself. So if you want to check if a number is NaN, you need to use the `Float.isNaN()` or `Double.isNaN()` factory method.
+</details>
