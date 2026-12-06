@@ -10554,3 +10554,46 @@ void addToList(List objects, Object o) {
 
 One last word; Apart from legacy applications, raw types should not be used because it prevents the compiler from checking if you pass the right type to a method or add the right object to a List. Remember that because of type erasure, this check cannot be done at run time.
 </details>
+
+## 407. What are suppressed exceptions?
+<details>
+  <summary>Short Answer</summary>
+Some exceptions that you could not see without this mechanism.
+</details>
+<details>
+  <summary>Less Short Answer</summary>
+
+It has to do with the try with resources statement. With this pattern, you can open several resources in the same declaration. And you can have a problem if you open several resources and several of them throw exceptions. Only one of them can be thrown. So, when this pattern was designed, people came with a new mechanism to be able to report all of them. A method was added on the `Throwable` class called `addSuppressed()`. These other exceptions are then added to the first one and you can analyze them with the `suppressed()` method that gives you an array of these exceptions. This is a mechanism you can use in your application when you need to return several unrelated exceptions at the same time.
+
+```java
+class WeirdResource implements AutoCloseable {
+    // you cant close this resource
+    public void close() throws IOException {
+        throw new IOException("Cant close!");
+    }
+}
+// what a great name for a method!
+void process() {
+    try(var weird = new WeirdResource()) {
+        // throws a runtime exception
+        throw new RuntimeException("Oops!");
+    } // calls close, that throws an IOException
+}
+
+try {
+    process();
+} catch (Exception e) {
+    IO.println(e.getMessage());
+    IO.println("# suppressed: " + e.getSuppressed().length);
+    IO.println(e.getSuppressed()[0].getMessage());
+}
+// this is the RuntimeException
+// > Oops!
+// it holds 1 suppressed exception
+// > # suppressed: 1
+// the message of this exception
+// > Cant close!
+```
+
+One last word; You can also build an exception by passing an other exception to it. But these other exceptions should be the cause of this exception. So, there is a precise relationship between both. Suppressed exceptions are for unrelated exceptions.
+</details>
