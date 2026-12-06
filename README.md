@@ -10652,3 +10652,84 @@ if(!done) {
 
 One last word; There is no way to stop a thread from the outside. The `Thread.stop()` method has been deprecated years ago and now throws an UnsupportedOperationException. So when you submit a task to a thread, you need to make sure that it reacts correctly to this InterruptedException.
 </details>
+
+## 410. What is a Visitor?
+<details>
+  <summary>Short Answer</summary>
+A design pattern very few people understand. 
+</details>
+<details>
+  <summary>Less Short Answer</summary>
+
+The visitor pattern is probably the most complicated and less used pattern of all. It's really is to add some behavior to a hierarchy of objects without adding any method on them, which is quite disturbing because in Object Oriented Programming, precisely, behavior is implemented with methods. The objects you need to visit must have an `accept()` method that takes your Visitor as a parameter. This `accept()` method calls back a method from your Visitor passing themselves as an argument. So in a nutshell, you create a Visitor object, you call `accept()` on the root object of the hierarchy you want to visit. This root object needs to dispatch your Visitor to all the objects that need to be visited. And so your Visitor can gather information from these objects. It can then aggregate this information in some form of results. All your object hierarchy does is that it implements the dispatching of the Visitor and the callbacks. The business behavior is implemented in your different Visitor implementations.
+
+```java
+class Book {
+    String title;
+    Book(String title) {
+        this.title = title;
+    }
+    void accept(Visitor visitor) {
+        visitor.visitBook(this);
+    }
+}
+class Pen {
+    String color;
+    Pen(String color) {
+        this.color = color;
+    }
+    void accept(Visitor visitor) {
+        visitor.visitPen(this);
+    }
+}
+class StringVisitor implements Visitor {
+    String message = "I visited the following:";
+    void visitPen(Pen pen) {
+        message += "\nA pen: " + pen.color;
+    }
+    void visitBook(Book book) {
+        message += "\nA book: " + book.title;
+    }
+}
+
+class ShoppingCart {
+    Book book;
+    Pen pen;
+    ShoppingCart(Book book, Pen pen) {
+        this.book = book;
+        this.pen = pen;
+    }
+    void accept(Visitor visitor) {
+        book.accept(visitor);
+        pen.accept(visitor);
+    }
+}
+class Pen {
+    String color;
+    Pen(String color) {
+        this.color = color;
+    }
+    void accept(Visitor visitor) {
+        visitor.visitPen(this);
+    }
+}
+class StringVisitor implements Visitor {
+    String message = "I visited the following:";
+    void visitPen(Pen pen) {
+        message += "\nA pen: " + pen.color;
+    }
+    void visitBook(Book book) {
+        message += "\nA book: " + book.title;
+    }
+}
+var shoppingCart = new ShoppingCart(new Book("Pride and Prejudice"), new Pen("Blue"));
+var visitor = new StringVisitor();
+shoppingCart.accept(visitor);
+IO.println(visitor.message);
+// > I visited the following
+// A book: Pride and Prejudice
+// A pen: Blue
+```
+
+One last word; This double dispatch thing is not that easy to get right and may look like an overhead in your object model code. Fortunately, Data Oriented Programming gives you the exact same feature without all this overhead, but that will be for another time.
+</details>
