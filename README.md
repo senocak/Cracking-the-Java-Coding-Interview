@@ -10779,3 +10779,25 @@ iterator.forEachRemaining(consumer);
 
 One last word; This second pattern has one more advantage. The iterator you get is of type Primitive Iterator that extends Iterator, and with specialized methods that return your primitive elements without boxing them. Neat.
 </details>
+
+## 412. What is the difference between Closeable and AutoCloseable?
+<details>
+  <summary>Short Answer</summary>
+They are not the same.
+</details>
+<details>
+  <summary>Less Short Answer</summary>
+
+Closeable is an interface that extends the AutoCloseable interface. They both define a `close()` method, but that does not throw the same exception. `Closeable.close()` throws an IOException, so it's an interface dedicated for IO resources where AutoCloseable throws a more general exception. Whether your class implement Closeable or AutoCloseable, you can use it in a try-with-resources statement. The cost is very low, you just need to implement a `close()` method.
+
+```java
+interface AutoCloseable {
+    void close() throws Exception;
+}
+interface Closeable extends AutoCloseable {
+    void close() throws Exception;
+}
+```
+
+One last word; This try-with-resources statement can be used by many classes, even not directly related to resources that need to be closed. That is the case for streams that can be opened on lists, but also on files.
+</details>
