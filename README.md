@@ -10518,3 +10518,16 @@ byte[] bytes =
 
 One last word; Remember that if you have not set the default Charset in your application, the JVM reads it from your operating system. So if you write your application in a country and deploy it in a cloud environment in another country, you may get a different Charset when you write and test your application and when you run it in your deployment environment, something you need to be aware of.
 </details>
+
+## 405. What is a nested class?
+<details>
+  <summary>Short Answer</summary>
+A class.
+</details>
+<details>
+  <summary>Less Short Answer</summary>
+
+Most of the time, a class is written in its own text file that has the same name of the class it contains. That's the classical way of writing Java classes. But you can also define classes in other ways. And one of them is to define a class within a class. This class is called a nested class. There are two types of nested classes: static and non-static. Non-static nested classes are called inner classes. As they are static, static nested classes can only access non-static members of the enclosing class through instances of this class. Other than that, thes nested class can access the private members of its enclosing class.
+
+One last word; Note that the static nested class can be loaded in your application independently of its enclosing class. If this enclosing class is not referenced by the nested class, something you need to be aware of.
+</details>
