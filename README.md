@@ -10454,3 +10454,34 @@ interface Comparable<T> {
 
 One last word; you may have surprises when comparing BigDecimal objects. BigDecimal has surprising rules when it comes to equality. For instance, 1.0 is not equal to 1.00.
 </details>
+
+## 403. What is a Duration?
+<details>
+  <summary>Short Answer</summary>
+A class
+</details>
+<details>
+  <summary>Less Short Answer</summary>
+
+Duration is a class from the Date and Time API. It models a given amount of time. This amount of time is modeled internally in seconds and nanoseconds. And this is really important. You need to be careful because specifying an amount of time in seconds is not the same as specifying it between two dates, for instance, because of daylight savings effect. If you need to express the duration in days, the Javadoc tells you that these days are 24 hours, which is not always the case as some days may have leap seconds.
+
+```java
+class Duration {
+    // private constructor
+    static Duration of(long, TemporalUnit);
+    static Duration ofSeconds(seconds);
+    static Duration ofSeconds(seconds, nanoAdjustment);
+    
+    static Duration ofNanos(..);
+    static Duration ofMillis(..);
+    // a minute is 60 seconds
+    static Duration ofMinutes(..);
+    // a minute is 3600 seconds
+    static Duration ofHours(..);
+    // a minute is 24 hours
+    static Duration ofDays(..);
+}
+```
+
+One last word; the Duration class, as many other classes from the JDK, will become a value class when Valhalla is there. Valhalla, when? You think, well, sooner than you expect.
+</details>
