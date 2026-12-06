@@ -10801,3 +10801,28 @@ interface Closeable extends AutoCloseable {
 
 One last word; This try-with-resources statement can be used by many classes, even not directly related to resources that need to be closed. That is the case for streams that can be opened on lists, but also on files.
 </details>
+
+## 413. What is the retention policy?
+<details>
+  <summary>Short Answer</summary>
+An enumeration.
+</details>
+<details>
+  <summary>Less Short Answer</summary>
+
+This has to do with annotations. You know that you can add annotations on the different elements of a class in Java and check for the presence of these annotations using the Reflection API. This is the most common use case. You can define an annotation by creating an interface with this `@` symbol in front of it and you can then add this annotation on this declaration telling when you want to use this annotation. There are three values you can give. The first one is SOURCE. This is for annotation that can be used by the compiler. The second one is CLASS. This is for annotations used when the JVM loads your class. And the third one is RUNTIME. And this is for the annotation that you want to use in your application.
+
+```java
+// Possible values: SOURCE, CLASS, RUNTIME
+@Retention(RetentionPolicy.SOURCE)
+public @interface SuppressWarnings {
+    String[] value();
+}
+
+enum RetentionPolicy {
+    SOURCE, CLASS, RUNTIME
+}
+```
+
+One last word; Be careful because the default value is CLASS. Meaning that if you forget to add a retention policy, when you create your annotation, you will not be able to read it at runtime in your application.
+</details>
