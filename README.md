@@ -10597,3 +10597,33 @@ try {
 
 One last word; You can also build an exception by passing an other exception to it. But these other exceptions should be the cause of this exception. So, there is a precise relationship between both. Suppressed exceptions are for unrelated exceptions.
 </details>
+
+## 408. What does the Object.wait() method do?
+<details>
+  <summary>Short Answer</summary>
+It waits. But maybe not in the sense that you may have in mind. 
+</details>
+<details>
+  <summary>Less Short Answer</summary>
+
+It has to do with concurrent programming. `Object.wait()` is probably some kind of legacy method now that you may want to avoid. First, you can only call `wait()` in a synchronized block. Calling wait means that the thread that you're in cannot advance until something is happening. Imagine a consumer thread and there is nothing to consume. Well, you need to wait until another thread produces something. If you call `wait()`, then your thread will wait and there are only two ways to awake it. The first one is for another thread to call `notify()` or `notifyAll()` in a block synchronized on the same object as the one where `wait()` was called. And the second one is just to interrupt the thread.
+
+```java
+Object key = new Object();
+synchronized(key) {
+    if(noObjectToCosume()) {
+        // parks and let other threads enter the synchronized block
+        key.wait();
+    }
+    // ...
+}
+synchronized(key) {
+    produce();
+    // awake all the waiting threads
+    key.notifyAll();
+    // ...
+}
+```
+
+One last word; `wait()` and `notify()` was a way to implement a producer-consumer pattern before Java 5 and the `java.util.concurrent` API. That was in 2004. With this API, you can use Lock and Condition to do the same, or use one of the implementation of BlockingQueue.
+</details>
