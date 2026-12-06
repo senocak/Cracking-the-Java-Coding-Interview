@@ -10733,3 +10733,49 @@ IO.println(visitor.message);
 
 One last word; This double dispatch thing is not that easy to get right and may look like an overhead in your object model code. Fortunately, Data Oriented Programming gives you the exact same feature without all this overhead, but that will be for another time.
 </details>
+
+## 411. How can you create an Iterator on an array?
+<details>
+  <summary>Short Answer</summary>
+It is actually trickier than it seems.
+</details>
+<details>
+  <summary>Less Short Answer</summary>
+
+The simplest solution would be to call `iterator()` on your array, but you cannot because there is no such method. You also have this factory class called Arrays, with plenty of very useful methods in it, but it doesn't have anything to do that. So for this one, you're really on your own. The simplest pattern you can think about is to call `iterator()` on `Arrays.asList()` that wraps your array in a list. It works well. It is a lightweight way of doing it, with no duplication of your array, nor traversing of its elements. But it doesn't work for arrays of primitives. If you try, you will get a list with only one element, your array, and this is usually not what you want. Of course, you can stream your array and call `toList()` and then create an iterator on this list, but that would require the creation of a stream and the duplication of your array. What you can do is create a Split iterator and then call `iterator()` on it. You don't need to create any stream, you don't need to duplicate your array, and you don't need to traverse your data, neither.
+
+```java
+var strings = new String[] {"one", "two", "three"};
+var iterator = Arrays.asList(strings).iterator();
+iterator.forEachRemaining(IO::println);
+// > one
+// > two
+// > three
+```
+
+```java
+var ints = new int[] {1, 2, 3};
+var iterator = Arrays.asList(ints).iterator();
+iterator.forEachRemaining(IO::println);
+// > [I@1c20c684
+```
+
+```java
+var ints = new int[] {1, 2, 3};
+var iterator = Arrays.stream(ints).toList().iterator();
+iterator.forEachRemaining(IO::println);
+// > 1
+// > 2
+// > 3
+```
+
+```java
+var ints = new int[] {1, 2, 3};
+var spliterator = Spliterators.spliterator(ints, 0);
+var iterator = Spliterators.iterator(spliterator);
+IntConsumer consumer = IO::println;
+iterator.forEachRemaining(consumer);
+```
+
+One last word; This second pattern has one more advantage. The iterator you get is of type Primitive Iterator that extends Iterator, and with specialized methods that return your primitive elements without boxing them. Neat.
+</details>
