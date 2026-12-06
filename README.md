@@ -10627,3 +10627,28 @@ synchronized(key) {
 
 One last word; `wait()` and `notify()` was a way to implement a producer-consumer pattern before Java 5 and the `java.util.concurrent` API. That was in 2004. With this API, you can use Lock and Condition to do the same, or use one of the implementation of BlockingQueue.
 </details>
+
+## 409. How can you shut down an ExecutorService?
+<details>
+  <summary>Short Answer</summary>
+There are several patterns for that.
+</details>
+<details>
+  <summary>Less Short Answer</summary>
+
+It depends on how abruptly you need to shut down your executor service. First, you can call `shutDown()`, which initiates a shutdown sequence. This call returns immediately. Your executor does not accept any more task, but will let the running tasks finish their job. And then you can call `awaitTermination()` and pass a timeout as an argument. This method returns a boolean at the end of the timeout, telling you if some tasks are still running. And of course, it can also return earlier if no task is running. But the impatient way of closing this executor is to call `shutdownNow()`. This call immediately interrupts the running threads and returns a list of the tasks that were submitted to the executor service but did not get a chance to run.
+
+```java
+var executor = Executor.newFixedThreadPool(2);
+// initiate the shutdown sequence
+executor.shutdown();
+// wait for 1 second
+boolean done = executor.awaitTermination(1, TimeUnit.SECONDS);
+if(!done) {
+    // interrupt everything
+    var remainingTasks = executor.shutdownNow();
+}
+```
+
+One last word; There is no way to stop a thread from the outside. The `Thread.stop()` method has been deprecated years ago and now throws an UnsupportedOperationException. So when you submit a task to a thread, you need to make sure that it reacts correctly to this InterruptedException.
+</details>
