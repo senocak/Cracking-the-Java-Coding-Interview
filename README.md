@@ -10405,3 +10405,26 @@ Mutability always comes with race condition problems. The only way you can be su
 
 One last word; stay safe. Stay away from binding mutable values. It's not because you can do something that you should do it.
 </details>
+
+## 401. What is the difference between a Stream and an Iterator?
+<details>
+  <summary>Short Answer</summary>
+They are not the same interface.
+</details>
+<details>
+  <summary>Less Short Answer</summary>
+
+There are some similarities between both. For instance, both can be defined on almost any source of data or even no source at all. You can create iterators and stream that are not backed by any kind of in-memory data structure. Iterators have two main methods, `hasNext()` to check if there are more elements to consume and `next()` that returns the next element. You can also call `remove()` to remove the current element and `forEachRemaining()` to pass the remaining element to a Consumer. A stream on the other hand does not give you elements one after the other. A stream can define a data processing pipeline made of `map()`, `filter()`, and `reduce()` calculations, mostly, and that you can decide to conduct in parallel. And where an iterator can remove elements from its source of data, the specification of a stream states that it should not modify its source.
+
+```java
+interface Iterator<E> {
+    boolean hasNext();
+    E next();
+    default remove() {...}
+    default forEachRemaining(Consumer<E> consumer){...}
+}
+```
+
+One last word; for the list, you also have a ListIterator interface that gives you the classical forward iteration, but also a backward navigation with `hasPrevious()` and `previous()`.
+next.
+</details>
