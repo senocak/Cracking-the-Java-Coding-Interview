@@ -10428,3 +10428,29 @@ interface Iterator<E> {
 One last word; for the list, you also have a ListIterator interface that gives you the classical forward iteration, but also a backward navigation with `hasPrevious()` and `previous()`.
 next.
 </details>
+
+## 402. What is the difference between equals() and compareTo()?
+<details>
+  <summary>Short Answer</summary>
+`equals()` returns a boolean and `compareTo()` returns an int.
+</details>
+<details>
+  <summary>Less Short Answer</summary>
+
+Equals is a method from the Object class that you can call on any object, `compareTo()` on the other hand is defined on the Comparable interface. Many objects from the JDK implement this interface, String, all the wrapper types like Lnteger or Double. And of course, any class of your application can implement this interface. `equals()` return true when two objects are equal. `compareTo()` returns a negative number if this is lesser than other, or a positive number if this is greater than other, and 0 if this and other are equal. So, `compareTo()` and `equals()` should be consistent. Two objects that are equal should return 0 if compared to one another, and two different objects should not return 0 when compared to one another. And breaking such a contract can bring very nasty bugs at run time in your application.
+
+```java
+class Object {
+    boolean equals(Object other){...}
+}
+
+interface Comparable<T> {
+    int compareTo(T other);
+    // returns a negative number if this < other
+    // returns a positive number if this > other
+    // returns 0 if this.equals(other) is true
+}
+```
+
+One last word; you may have surprises when comparing BigDecimal objects. BigDecimal has surprising rules when it comes to equality. For instance, 1.0 is not equal to 1.00.
+</details>
