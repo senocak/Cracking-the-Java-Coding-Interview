@@ -10958,3 +10958,28 @@ LocalDate in3Months = (LocalDate)p2.addTo(now);
 
 One last word; The Period class is a value-based class, meaning that with Valhalla, it can be treated as values. So, avoid using equal equal(==) to compare Periods or use instances of this class for synchronization. And yes, why would you do that?
 </details>
+
+## 417. What is a compare-and-set?
+<details>
+  <summary>Short Answer</summary>
+An atomic operation.
+</details>
+<details>
+  <summary>Less Short Answer</summary>
+
+It is an operation offered by the Atomic classes like AtomicInteger or AtomicReference and it has to do with concurrency. Suppose you need to update a counter that is accessed concurrently. A simple and safe solution would be to increment this counter in a synchronized block. But if concurrency is low on this counter, synchronization may be too expensive. An alternative is to use an AtomicInteger that performs this incrementation if the value of the counter is the value expected by your thread. And if that's the case, it means that no other thread touched your counter and performing this incrementation becomes cheaper. In case the value is not the one expected, then your thread needs to refresh it and tries the incrementation again. And there are also many more ways of updating and getting the current value held by your atomic object.
+
+```java
+var atomicInteger = new AtomicInteger(12);
+// if the current value is 12 then set is to 13
+boolean updated = atomicInteger.compareAndSet(12, 13);
+// atomically decrement and return the new value
+var newValue = atomicInteger.decrementAndGet();
+// atomically add and return the new value
+var newValue = atomicInteger.addAndGet(5);
+// atomically accumulate and return the new value
+var newValue = atomicInteger.accumulateAndGet(3, Integer::sum);
+```
+
+One last word; Do not use AtomicIntegers to create mutable boxes of integers or other things in a non-concurrent environment because that would be a terrible overhead for your application. You can use anonymous classes for that and non-genotable types, which is much better.
+</details>
