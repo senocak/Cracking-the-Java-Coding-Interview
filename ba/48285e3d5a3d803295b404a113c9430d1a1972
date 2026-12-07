@@ -1,0 +1,14 @@
+README.md
+  h_ffee67f75c10e5 10909-10932
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "ba48285e3d5a3d803295b404a113c9430d1a1972",
+  "prompts": {},
+  "humans": {
+    "h_ffee67f75c10e5": {
+      "author": "TURKCELL\\TCASENOCAK <anil.senocak@turkcell.com.tr>"
+    }
+  }
+}
