@@ -10858,3 +10858,52 @@ IO.println("f3 == NaN? " + Float.isNaN(f3));
 
 One last word; There is a NaN for both types, float and double. And there is one tricky rule you need to keep in mind. NaN cannot be equal to anything, including itself. So if you want to check if a number is NaN, you need to use the `Float.isNaN()` or `Double.isNaN()` factory method.
 </details>
+
+## 415. How can you create a constant?
+<details>
+  <summary>Short Answer</summary>
+We can always create a `public static final` field for your constant.
+</details>
+<details>
+  <summary>Less Short Answer</summary>
+
+Creating a constant may be trickier than what it seems. First, a constant may be costly to create. Creating a logger, for instance, may require the reading of a configuration file, so we are talking hundreds of milliseconds there. So maybe you want a constant to be created only when you need it in a lazy way. Second, if you have several constants declared in that way in the same class, you need to keep in mind that they all will be initialized at once. You cannot initialize one `public static` field of a given class without initializing all of them. And third, you also need to keep in mind that you may have some race conditions in the initialization of a constant. Two threads may be initializing them concurrently. You will find many tricks here and there to overcome these issues, but in the end, the only reliable solution is to create one constant per class, or one class per constant, which is not great if you have many constants to manage in your application.
+
+```java
+class Math {
+    public static final double PI = 3.141592653589793;
+}
+```
+```java
+class DBService {
+    // may read a config file
+    public static final Logger log = Logger.getLogger(DBService.class);
+}
+```
+```java
+class DBService {
+    // may read a config file
+    public static final Logger log = Logger.getLogger(DBService.class);
+}
+```
+```java
+class DBService {
+    // initializing this one...
+    public static final Logger log1 = Logger.getLogger(...);
+    // also initializing this one
+    public static final Logger log2 = Logger.getLogger(...);
+}
+```
+```java
+class DBService {
+    public static class Log1 {
+        public static final Logger log1 = Logger.getLogger(...);
+    }
+    public static class Log1 {
+        public static final Logger log2 = Logger.getLogger(...);
+    }
+}
+```
+
+One last word; There is a new API exactly for this coming to the JDK that you can try as a preview feature. It gives you lazy initialization and thread safety, and it is called the `Lazy Constant` API, but that will be for another time.
+</details>
