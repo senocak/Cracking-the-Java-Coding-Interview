@@ -10931,3 +10931,30 @@ module org.paumard.DBModel {
 
 One last word; You may be thinking, Who cares? No one uses the Java Module System. Well, the JDK itself uses it, and using it for your application will make it easier to maintain. Maybe something worth looking into.
 </details>
+
+## 417. What is a Period?
+<details>
+  <summary>Short Answer</summary>
+A class.
+</details>
+<details>
+  <summary>Less Short Answer</summary>
+
+A class from the Date and Time API. A period is a non-modifiable class defined on three fields, days, months, and years, which values are fixed when your instance is constructed. It has some getter methods that are just that, they give you the value of the fields. So, if you create a Period on 60 days and get the months field, you will get zero.>> And this Period will be different from a Period created on two months. You can add a Period to a date using the Date and Time API. And in that case, the API will compute the exact number of days there are in these two months since this number may vary along the year.
+
+```java
+var p1 = Period.ofDays(12);
+var p2 = Period.ofMonths(3);
+var p3 = Period.ofYears(8);
+var p4 = Period.of(5, 3, 8);
+p1.getDays();
+// > 12
+p2.getDays(); // no conversion!
+// > 0
+var now = LocalDate.now();
+// This is a LocalDate
+LocalDate in3Months = (LocalDate)p2.addTo(now);
+```
+
+One last word; The Period class is a value-based class, meaning that with Valhalla, it can be treated as values. So, avoid using equal equal(==) to compare Periods or use instances of this class for synchronization. And yes, why would you do that?
+</details>
