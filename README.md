@@ -10907,3 +10907,27 @@ class DBService {
 
 One last word; There is a new API exactly for this coming to the JDK that you can try as a preview feature. It gives you lazy initialization and thread safety, and it is called the `Lazy Constant` API, but that will be for another time.
 </details>
+
+## 416. What is a split package?
+<details>
+  <summary>Short Answer</summary>
+A dirty trick you should avoid using.
+</details>
+<details>
+  <summary>Less Short Answer</summary>
+
+It consists in having classes from the same package in different JARs of your application. And it turns out that the Java Module System forbids that. Each package should live in a single JAR. Why is that? Well, it comes from the fact that being able to add a class in a package from a different jar would give this class access to all the protected and package private members of that class. And it does create a breach by giving you access to elements that are not exported by this module. One of the rules of the Java Module System is to consider a package to be owned by your module. So split packages are forbidden.
+
+```java
+module org.paumard.DBService {
+    exports org.paumard.dbservice;
+}
+module org.paumard.DBModel {
+    exports org.paumard.dbmodel;
+    // this is forbidden!
+    exports org.paumard.dbservice;
+}
+```
+
+One last word; You may be thinking, Who cares? No one uses the Java Module System. Well, the JDK itself uses it, and using it for your application will make it easier to maintain. Maybe something worth looking into.
+</details>
